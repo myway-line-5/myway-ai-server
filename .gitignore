@@ -1,0 +1,18 @@
+# 비밀값
+.env
+.env.*
+!.env.example
+*.key
+*secret*
+*credential*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# 실행 산출물
+evaluation/reports/
+*.log

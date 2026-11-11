@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ai-contract/v1.1/contract.schema.json",
+  "$defs": {
+    "StationMention": {
+      "type": "object",
+      "properties": {
+        "raw_name": {"type": "string", "minLength": 1, "maxLength": 100, "pattern": "\\S"},
+        "suggested_name": {
+          "anyOf": [
+            {"type": "string", "minLength": 1, "maxLength": 100, "pattern": "\\S"},
+            {"type": "null"}
+          ]
+        }
+      },
+      "required": ["raw_name", "suggested_name"],
+      "additionalProperties": false
+    },
+    "Stations": {
+      "type": "object",
+      "properties": {
+        "origin": {"anyOf": [{"$ref": "#/$defs/StationMention"}, {"type": "null"}]},
+        "destination": {"anyOf": [{"$ref": "#/$defs/StationMention"}, {"type": "null"}]}
+      },
+      "required": ["origin", "destination"],
+      "additionalProperties": false
+    },
+    "Constraints": {
+      "type": "object",
+      "properties": {
+        "max_duration_minutes": {"type": ["integer", "null"], "minimum": 1, "maximum": 1440},
+        "max_transfers": {"type": ["integer", "null"], "minimum": 0, "maximum": 50},
+        "max_fare_krw": {"type": ["integer", "null"], "minimum": 0, "maximum": 1000000}
+      },
+      "required": ["max_duration_minutes", "max_transfers", "max_fare_krw"],
+      "additionalProperties": false
+    },
+    "Weights": {
+      "type": "object",
+      "properties": {
+        "duration": {"type": "number", "minimum": 0, "maximum": 1},
+        "transfers": {"type": "number", "minimum": 0, "maximum": 1},
+        "fare": {"type": "number", "minimum": 0, "maximum": 1}
+      },
+      "required": ["duration", "transfers", "fare"],
+      "additionalProperties": false
+    },
+    "Preference": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "mode": {"const": "weighted"},
+            "priority": {
+              "type": "array",
+              "items": {"enum": ["duration", "transfers", "fare"]},
+              "minItems": 1,
+              "maxItems": 3,
+              "uniqueItems": true
+            },
+            "weights": {"$ref": "#/$defs/Weights"}
+          },
+          "required": ["mode", "priority", "weights"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {"const": "lexicographic"},
+            "priority": {
+              "type": "array",
+              "items": {"enum": ["duration", "transfers", "fare"]},
+              "minItems": 1,
+              "maxItems": 3,
+              "uniqueItems": true
+            },
+            "weights": {"anyOf": [{"$ref": "#/$defs/Weights"}, {"type": "null"}]}
+          },
+          "required": ["mode", "priority", "weights"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "SearchConditions": {
+      "type": "object",
+      "properties": {
+        "stations": {"$ref": "#/$defs/Stations"},
+        "constraints": {"$ref": "#/$defs/Constraints"},
+        "preference": {"anyOf": [{"$ref": "#/$defs/Preference"}, {"type": "null"}]}
+      },
+      "required": ["stations", "constraints", "preference"],
+      "additionalProperties": false
+    },
+    "InterpretRequest": {
+      "type": "object",
+      "properties": {
+        "current_conditions": {"anyOf": [{"$ref": "#/$defs/SearchConditions"}, {"type": "null"}]},
+        "user_message": {"type": "string", "minLength": 1, "maxLength": 1000, "pattern": "\\S"}
+      },
+      "required": ["current_conditions", "user_message"],
+      "additionalProperties": false
+    },
+    "BusinessError": {
+      "enum": [
+        "UNSUPPORTED_CONDITION",
+        "UNSUPPORTED_REQUEST",
+        "INVALID_CONDITION",
+        "AMBIGUOUS_REQUEST",
+        "ADJUSTMENT_LIMIT_REACHED"
+      ]
+    },
+    "ErrorCode": {
+      "enum": [
+        "UNSUPPORTED_CONDITION",
+        "UNSUPPORTED_REQUEST",
+        "INVALID_CONDITION",
+        "AMBIGUOUS_REQUEST",
+        "ADJUSTMENT_LIMIT_REACHED",
+        "INVALID_REQUEST",
+        "INPUT_LIMIT_EXCEEDED",
+        "UNAUTHORIZED",
+        "RATE_LIMITED",
+        "AI_TIMEOUT",
+        "AI_UNAVAILABLE",
+        "AI_RESPONSE_REJECTED",
+        "INVALID_AI_RESPONSE",
+        "SERVICE_NOT_CONFIGURED",
+        "INTERNAL_ERROR"
+      ]
+    },
+    "ModelResult": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "error_code": {"type": "null"},
+            "conditions": {"$ref": "#/$defs/SearchConditions"}
+          },
+          "required": ["error_code", "conditions"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "error_code": {"$ref": "#/$defs/BusinessError"},
+            "conditions": {"type": "null"}
+          },
+          "required": ["error_code", "conditions"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "InterpretResponse": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "exception": {"const": false},
+            "error_code": {"type": "null"},
+            "conditions": {"$ref": "#/$defs/SearchConditions"}
+          },
+          "required": ["exception", "error_code", "conditions"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "exception": {"const": true},
+            "error_code": {"$ref": "#/$defs/ErrorCode"},
+            "conditions": {"type": "null"}
+          },
+          "required": ["exception", "error_code", "conditions"],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

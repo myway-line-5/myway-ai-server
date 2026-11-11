@@ -1,0 +1,20 @@
+{
+  "profile_version": "v1",
+  "model_id": "gemini-3.6-flash",
+  "sdk_package": "google-genai",
+  "sdk_version": "3.0.0",
+  "api_version": "v1",
+  "call_method": "aio.models.generate_content",
+  "function_name": "interpret_route_request",
+  "function_mode": "ANY",
+  "automatic_function_calling": false,
+  "automatic_retries": 0,
+  "candidate_count": 1,
+  "function_schema_version": "v2",
+  "max_output_tokens": 2048,
+  "temperature_policy": "omitted",
+  "thinking_policy": "omitted",
+  "compatibility_status": "failed",
+  "verified_at": null,
+  "evidence_path": "evaluation/compat_reports/compat-20261108-194206-dbb04c.json"
+}
