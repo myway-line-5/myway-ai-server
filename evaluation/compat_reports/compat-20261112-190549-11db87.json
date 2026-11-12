@@ -1,0 +1,116 @@
+{
+  "report_version": "v1",
+  "criteria_version": "v2",
+  "rejected_by_category": {
+    "availability": 0,
+    "setup": 0,
+    "compatibility": 0
+  },
+  "run_id": "20261112-190549-11db87",
+  "created_at": "2026-11-12T19:05:49+09:00",
+  "result": "passed",
+  "fingerprint": {
+    "profile_version": "v1",
+    "model_id": "gemini-3.6-flash",
+    "sdk_package": "google-genai",
+    "sdk_version": "3.0.0",
+    "api_version": "v1",
+    "call_method": "aio.models.generate_content",
+    "function_name": "interpret_route_request",
+    "function_mode": "ANY",
+    "automatic_function_calling": false,
+    "automatic_retries": 0,
+    "candidate_count": 1,
+    "function_schema_version": "v2",
+    "max_output_tokens": 2048,
+    "temperature_policy": "omitted",
+    "thinking_policy": "omitted",
+    "prompt_version": "p1-contract-v1.1",
+    "function_declaration_sha256": "8c6676d7d683b4bf2c93616962c1535f07e02db4716f70f7eb4f8b0dc93b5a08"
+  },
+  "planned_calls": 3,
+  "attempted": 3,
+  "accepted": 3,
+  "not_run": 0,
+  "stopped_by_user": false,
+  "http_send_count_observed": true,
+  "retry_settings": {
+    "client_retry_attempts": 1,
+    "request_retry_attempts": 1,
+    "aiohttp_installed": false,
+    "automatic_function_calling_disable": true,
+    "automatic_continuation": false,
+    "function_mode": "ANY",
+    "allowed_function_names": [
+      "interpret_route_request"
+    ],
+    "candidate_count": 1,
+    "thinking_level": null
+  },
+  "cases": [
+    {
+      "case_id": "C01-initial-short",
+      "attempted": true,
+      "outcome": "accepted",
+      "failure_category": null,
+      "error_code": null,
+      "http_status": null,
+      "sdk_error": null,
+      "finish_status": "completed",
+      "function_call_count": 1,
+      "has_text": false,
+      "elapsed_ms": 3907,
+      "http_sends": 1,
+      "usage": {
+        "input_tokens": 2090,
+        "output_tokens": 106,
+        "thinking_tokens": 365,
+        "cached_tokens": null,
+        "total_tokens": 2561
+      }
+    },
+    {
+      "case_id": "C02-modify",
+      "attempted": true,
+      "outcome": "accepted",
+      "failure_category": null,
+      "error_code": null,
+      "http_status": null,
+      "sdk_error": null,
+      "finish_status": "completed",
+      "function_call_count": 1,
+      "has_text": false,
+      "elapsed_ms": 4125,
+      "http_sends": 1,
+      "usage": {
+        "input_tokens": 2152,
+        "output_tokens": 92,
+        "thinking_tokens": 344,
+        "cached_tokens": null,
+        "total_tokens": 2588
+      }
+    },
+    {
+      "case_id": "C03-near-max-length",
+      "attempted": true,
+      "outcome": "accepted",
+      "failure_category": null,
+      "error_code": null,
+      "http_status": null,
+      "sdk_error": null,
+      "finish_status": "completed",
+      "function_call_count": 1,
+      "has_text": false,
+      "elapsed_ms": 4421,
+      "http_sends": 1,
+      "usage": {
+        "input_tokens": 2597,
+        "output_tokens": 105,
+        "thinking_tokens": 491,
+        "cached_tokens": null,
+        "total_tokens": 3193
+      }
+    }
+  ],
+  "note": "mock 계약 시험과 별도의 최소 실호출 확인이며 의미 정확도 평가가 아니다. 사용자 문장·인수·키·SDK 예외 본문 미포함."
+}
