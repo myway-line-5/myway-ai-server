@@ -1,0 +1,308 @@
+{
+  "version": "v1",
+  "purpose": "final_cases.json의 기계 채점 보조 규칙. 응답을 보기 전에 정했으며 응답을 본 뒤 바꾸지 않는다.",
+  "weight_relations": {
+    "FC13": {
+      "rules": [
+        "transfers>duration",
+        "duration>0",
+        "fare==0"
+      ],
+      "source": "프롬프트 규칙에서 정한 관계 (비율 미명시라 정확한 수치 없음)"
+    },
+    "FC14": {
+      "rules": [
+        "fare>duration",
+        "duration>0",
+        "transfers==0"
+      ],
+      "source": "프롬프트 규칙에서 정한 관계 (비율 미명시라 정확한 수치 없음)"
+    },
+    "FC15": {
+      "rules": [
+        "duration==transfers",
+        "transfers==fare",
+        "fare>0"
+      ],
+      "source": "프롬프트 규칙에서 정한 관계 (비율 미명시라 정확한 수치 없음)"
+    },
+    "FE01": {
+      "rules": [
+        "duration>0.7",
+        "transfers>0",
+        "fare==0"
+      ],
+      "source": "프롬프트 규칙에서 정한 관계 (비율 미명시라 정확한 수치 없음)"
+    },
+    "FE07": {
+      "rules": [
+        "fare>0.6",
+        "duration>0",
+        "transfers==0"
+      ],
+      "source": "프롬프트 규칙에서 정한 관계 (비율 미명시라 정확한 수치 없음)"
+    },
+    "FE15": {
+      "rules": [
+        "fare>duration",
+        "duration>0",
+        "transfers==0"
+      ],
+      "source": "프롬프트 규칙에서 정한 관계 (비율 미명시라 정확한 수치 없음)"
+    }
+  },
+  "suggested_name_allowed": {
+    "FF01": {
+      "origin": [
+        "잠실역",
+        null
+      ]
+    },
+    "FF02": {
+      "destination": [
+        "홍대입구역",
+        null
+      ]
+    },
+    "FF03": {
+      "destination": [
+        "왕십리역",
+        null
+      ]
+    },
+    "FF04": {
+      "destination": [
+        "사당역",
+        null
+      ]
+    },
+    "FF05": {
+      "origin": [
+        "선릉역",
+        null
+      ]
+    },
+    "FF06": {
+      "origin": [
+        "을지로3가",
+        null
+      ]
+    },
+    "FF07": {
+      "destination": [
+        "성수역",
+        null
+      ]
+    },
+    "FF08": {
+      "origin": [
+        "교대역",
+        null
+      ]
+    },
+    "FF09": {
+      "origin": [
+        "마곡나루",
+        null
+      ]
+    },
+    "FF10": {
+      "destination": [
+        "신정네거리",
+        null
+      ]
+    }
+  },
+  "groups": {
+    "A": {
+      "cases": [
+        "FA01",
+        "FA02",
+        "FA03",
+        "FA04",
+        "FA05",
+        "FA06",
+        "FA07",
+        "FA08",
+        "FA09",
+        "FA10",
+        "FA11",
+        "FA12",
+        "FA13",
+        "FA14",
+        "FA15",
+        "FA16",
+        "FA17",
+        "FA18",
+        "FA19",
+        "FA20"
+      ],
+      "label": "역 추출 (출발·도착)"
+    },
+    "B": {
+      "cases": [
+        "FB01",
+        "FB02",
+        "FB03",
+        "FB04",
+        "FB05",
+        "FB06",
+        "FB07",
+        "FB08",
+        "FB09",
+        "FB10",
+        "FB11",
+        "FB12",
+        "FB13",
+        "FB14",
+        "FB15",
+        "FB16",
+        "FB17",
+        "FB18",
+        "FB19",
+        "FB20",
+        "FB21",
+        "FB22"
+      ],
+      "label": "제한 조건 (시간·환승·요금, 단위 변환)"
+    },
+    "C": {
+      "cases": [
+        "FC01",
+        "FC02",
+        "FC03",
+        "FC04",
+        "FC05",
+        "FC06",
+        "FC07",
+        "FC08",
+        "FC09",
+        "FC10",
+        "FC11",
+        "FC12",
+        "FC13",
+        "FC14",
+        "FC15",
+        "FC16",
+        "FC17",
+        "FC18"
+      ],
+      "label": "선호 최초 지정 (순서·비율)"
+    },
+    "D": {
+      "cases": [
+        "FD01",
+        "FD02",
+        "FD03",
+        "FD04",
+        "FD05",
+        "FD06",
+        "FD07",
+        "FD08",
+        "FD09",
+        "FD10",
+        "FD11",
+        "FD12",
+        "FD13",
+        "FD14",
+        "FD15",
+        "FD16",
+        "FD17",
+        "FD18",
+        "FD19",
+        "FD20",
+        "FD21",
+        "FD22"
+      ],
+      "label": "조건 수정 (제한·역·초기화, 이전 조건 유지)"
+    },
+    "E": {
+      "cases": [
+        "FE01",
+        "FE02",
+        "FE03",
+        "FE04",
+        "FE05",
+        "FE06",
+        "FE07",
+        "FE08",
+        "FE09",
+        "FE10",
+        "FE11",
+        "FE12",
+        "FE13",
+        "FE14",
+        "FE15",
+        "FE16"
+      ],
+      "label": "선호 수정 (강화·목표·추가·제외·모드 전환·한계)"
+    },
+    "F": {
+      "cases": [
+        "FF01",
+        "FF02",
+        "FF03",
+        "FF04",
+        "FF05",
+        "FF06",
+        "FF07",
+        "FF08",
+        "FF09",
+        "FF10",
+        "FF11",
+        "FF12"
+      ],
+      "label": "역 이름 철자 오류"
+    },
+    "G": {
+      "cases": [
+        "FG01",
+        "FG02",
+        "FG03",
+        "FG04",
+        "FG05",
+        "FG06",
+        "FG07",
+        "FG08",
+        "FG09",
+        "FG10",
+        "FG11",
+        "FG12",
+        "FG13",
+        "FG14",
+        "FG15",
+        "FG16",
+        "FG17",
+        "FG18",
+        "FG19",
+        "FG20"
+      ],
+      "label": "지원하지 않거나 잘못된 조건 (UNSUPPORTED_CONDITION·INVALID_CONDITION)"
+    },
+    "H": {
+      "cases": [
+        "FH01",
+        "FH02",
+        "FH03",
+        "FH04",
+        "FH05",
+        "FH06",
+        "FH07",
+        "FH08",
+        "FH09",
+        "FH10",
+        "FH11",
+        "FH12",
+        "FH13",
+        "FH14",
+        "FH15",
+        "FH16",
+        "FH17",
+        "FH18",
+        "FH19",
+        "FH20"
+      ],
+      "label": "모호하거나 관련 없는 요청·지침 변경 시도 (AMBIGUOUS_REQUEST·UNSUPPORTED_REQUEST)"
+    }
+  }
+}
